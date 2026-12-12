@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+data/samples/
+data/photos/
+results/*
+!results/.gitkeep
+!results/demo_real_*
