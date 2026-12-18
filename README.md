@@ -95,18 +95,6 @@ A 5-image sweep at different overlaps (one random seed, so treat it as indicativ
 
 At 10% overlap an earlier version silently produced a panorama that was about 54 px off. The cause was a true adjacent pair whose matches all sat in a thin strip, so the homography was badly constrained everywhere else. Checking the **inlier spread** (how much of the image the inliers cover) fixed this: pairs below 5% are rejected, and pairs below 12% produce a warning. I also tried falling back to an affine model for those pairs, but it made moderate overlaps worse, so I removed it.
 
-## Real-photo results
-
-<!-- TODO: add your own results.
-  1. Shoot 4-6 overlapping photos (see the shooting guide above) and put them in data/photos/.
-  2. python main.py data/photos -o results/demo_real_panorama.jpg
-  3. Fill in the table and add the panorama image and the input strip. -->
-
-| Set | Photos | All placed? | Pairs accepted | Notes (seams, ghosting, stretching) |
-|---|---|---|---|---|
-| _A_ | | | | |
-| _B_ | | | | |
-
 ## Limitations
 
 - **Planar panorama only.** A single homography per image cannot handle very wide sweeps; beyond about 100 degrees the edges stretch and the canvas can blow up. Cylindrical or spherical projection would fix this.
